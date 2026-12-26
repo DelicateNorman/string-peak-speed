@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Peak speeds of nonintersecting cosmic string loops},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}COSMIC STRINGS \quad / \quad LOOP KINEMATICS}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\huge\bfseries\color{ink}Peak speeds of nonintersecting cosmic string loops\par}
+\medskip
+{\large Xinglang Zhang \quad and \quad Zhiqing Cui}\par
+Independent Researcher \hfill Hong Kong University of Science and Technology
+\subt{1 \quad Can a loop keep its speed nearly uniform?}
+
+In flat spacetime consider the free Nambu--Goto string in temporal conformal gauge, in its center-of-mass frame. Use unit invariant length and light speed one. Write
+\[
+ \mathbf r(t,\sigma)=\tfrac12[A(t+\sigma)+B(t-\sigma)],
+ \qquad A'=p,\quad B'=q .
+\]
+Both $p,q:\mathbb R/\mathbb Z\to S^2$ are Lipschitz and have vector mean zero, so their primitives are periodic. Bound the angular speeds along the two spherical curves by
+\[
+ |p'|\le K,\qquad |q'|\le K\quad\text{almost everywhere}.
+\]
+The cutoff concerns the null coordinates of the string. It is not a bound on spatial curvature in arclength. There are no kinks in the tangents, but their derivatives may jump.
+
+Over a full cycle the arguments of $p,q$ cover the whole two-torus and the mean squared speed is $1/2$. The excess of the \emph{peak} squared speed is
+\[
+ \max_{t,\sigma}|\partial_t\mathbf r|^2-\tfrac12
+      =\tfrac12\, m(p,q),\qquad
+ m(p,q)=\max_{u,v}p(u)\cdot q(v).
+\]
+Require that every spatial loop is embedded, meaning the map $\sigma\mapsto\mathbf r(t,\sigma)$ is injective on $\mathbb R/\mathbb Z$ at each time. For $m<1$ it is automatically regular. Define $m_{\rm emb}(K)$ as the infimum of $m(p,q)$ with this condition, and $m_{\rm free}(K)$ with the condition dropped. The infimum of the empty set is $+\infty$.
+
+\textbf{Open problem.} Is $m_{\rm emb}(K)\asymp K^{-1/2}$ as $K\to\infty$? Equivalently, given the upper bound below, is there an absolute $c>0$ with $m_{\rm emb}(K)\ge c/\sqrt K$ for all sufficiently large $K$?
+
+\subt{Partial results}
+We prove
+\[
+ m_{\rm free}(K)=4/K+8\pi/K^2+O(K^{-3}),\quad
+ \liminf_{K\to\infty} K m_{\rm emb}(K)\ge8,\quad
+ m_{\rm emb}(K)\le\sqrt{34/K}\quad(K\ge170000).
+\]
+We give an exact implicit formula for the free minimum at all sufficiently large cutoffs.
+\page{2 \quad A sharp construction if crossings are allowed}
+For $0<b<1$ put
+\[
+ \alpha_b=\tfrac\pi2+\arcsin b,\qquad
+ f(b)=\sqrt{1-b^2}+b\alpha_b,\qquad
+ K_b=4 f(b)/b.
+\]
+On a unit period let $\theta_b$ go from $-\alpha_b$ to $\alpha_b$ and back with slope of magnitude $K_b$, spending the remaining time equally at the two ends. Center the increasing ramp at zero and the decreasing ramp at $1/2$. Thus $\theta_b(-t)=-\theta_b(t)$ and $\theta_b(t+1/2)=-\theta_b(t)$.
+In a fixed orthonormal frame $X,Y,Z$, set
+\[
+ p_b=(\sin\theta_b,0,\cos\theta_b),\qquad
+ q_b=(0,\sin\theta_b,-\cos\theta_b).
+\]
+The sine averages to zero. The integral of $\cos\theta_b+b$ is $4(\sin\alpha_b+b\alpha_b)/K_b=b$, so both means vanish. The maximum dot product is $b$. Since $K_b'=-4\sqrt{1-b^2}/b^2<0$, every $K>4\pi$ has a unique candidate $b$ with $K_b=K$.
+
+These curves can give a spatial self-intersection. To see the criterion, write
+\[
+ P_h(u)=\int_{u-h/2}^{u+h/2}p(s)\dd s,\qquad
+ Q_h(v)=\int_{v-h/2}^{v+h/2}q(s)\dd s.
+ \tag{1}
+\]
+An intersection occurs precisely when $P_h(u)=Q_h(v)$ for some $u,v$ and $0<h<1$. Indeed take two string parameters separated by $h$. Their two traveling waves change in opposite directions, and the two phase centers can be chosen independently using time and the parameter midpoint. Complements give $P_{1-h}(u)=-P_h(u+1/2)$ and the same for $Q$. For $p_b,q_b$ the chords with $h=1/2$ and $u=v=0$ both vanish by the symmetries above.
+
+\subt{The free theorem}
+For every sufficiently large $K$ one has $m_{\rm free}(K)=b$ with $K_b=K$. Inverting the expression for $K_b$ at $b=0$ then gives the expansion on page 1. We prove this next, keeping the two possible transitions on each spherical curve distinct.
+\page{3 \quad Near orthogonality forces four concentrations}
+Write $m=m(p,q)$. We have $m>0$ for continuous admissible curves. Nonpositivity would give identically zero dot products by averaging. Each connected balanced curve spans at least two dimensions, and their two spans cannot be orthogonal in three dimensions.
+
+\textbf{Frame lemma.} For all sufficiently small $m$, there is an orthonormal frame such that
+\[
+ |p_Y|\le 30m,\quad |q_X|\le6m,\quad
+ p_Z\ge-40m,\quad q_Z\le40m .
+ \tag{2}
+\]
+Both $p_X$ and $q_Y$ spend asymptotically half the period near each of $+1,-1$ as $m\to0$. The subscripts refer to components.
+
+Indeed, for each fixed $q(v)$, $\int |p(u)\cdot q(v)|\dd u\le2m$ by zero mean. Let $X$ be a top unit eigenvector of $\int pp^t$, whose top eigenvalue is at least $1/3$ by trace. Testing the eigenvalue equation against $q(v)$ gives $|q_X|\le6m$. Similarly a top unit eigenvector $Y_0$ of $\int qq^t$ satisfies $|p\cdot Y_0|\le6m$. Also $|X\cdot Y_0|\le18m$ by the second eigenvalue equation. Orthogonalizing $Y_0$ against $X$ gives $Y$ and the stated $p_Y$ bound for small $m$.
+
+At a zero of $p_X$, choose the sign of $Z$ so $p_Z>0$ there. This component is $1-O(m^2)$, so the dot product bound gives $q_Z\le40m$ everywhere. At a zero of $q_Y$, necessarily $q_Z=-1+O(m^2)$, giving $p_Z\ge-40m$. The zeros used here exist by continuity and zero mean. Thus $\int|p_Z|,\int|q_Z|\le80m$. The unit length condition implies
+$\int(1-|p_X|)+\int(1-|q_Y|)=O(m)$. With zero mean this proves the concentration claim.
+
+\subt{Two separated crossings}
+For small $m$ there are two closed parameter intervals a fixed positive distance apart on which $p_X$ runs between opposite signs of magnitude at least $9/10$ at the endpoints. Here and below such a run need not be monotone. Indeed select four points of each sign with mutual circular distances at least $1/100$. Greedy selection works because each sign set has measure above $0.4$. Among the four cyclic gaps between successive positive points one contains at most one of the chosen negatives. Thus four chosen points occur cyclically as $+,+,-,-$. Use the arc from the second to third and from fourth to first. Repeat for $q_Y$.
+\page{4 \quad Matching the two crossing pairs}
+On the product of these four intervals choose parameters $u_1,u_2,v_1,v_2$ so that, writing $p_i=p(u_i)$ and $r_j=-q(v_j)$,
+\[
+ (p_i)_X=\tfrac12(r_1+r_2)_X,\qquad
+ (r_j)_Y=\tfrac12(p_1+p_2)_Y,\qquad i,j=1,2 .
+ \tag{3}
+\]
+This follows from the Poincaré--Miranda theorem. Each of the four coordinate differences has opposite signs on its two opposite faces, uniformly in the other variables by (2). Reverse signs individually if needed.
+
+All four vectors lie within $O(m)$ of $Z$ by (2) and (3). Put $d_p=|p_1-p_2|$, $d_q=|r_1-r_2|$, $D=d_p+d_q$. The plane coordinates in (3) differ pairwise by at most $D$, and the third coordinate is a smooth function of them near $Z$. Thus every pair is within $C D$ in Euclidean distance. Also $r_1-r_2$ is parallel to $X$ up to an error $O(m d_q)$ since its $Y$ component vanishes and the spherical graph has slope $O(m)$. The analogous statement holds for $p_1-p_2$ along $Y$.
+
+Set $e=(r_1+r_2)/2$ and $\alpha=\alpha_m$. Then
+\[
+ p(u)\cdot e+m\ \ge\ \tfrac12 |p(u)\cdot(r_1-r_2)|.
+ \tag{4}
+\]
+The two windows $|u-u_i|\le\alpha/K$ are disjoint at large $K$. In each,
+\[
+ p(u)\cdot e\ge p(u)\cdot p_i-CD\ge\cos(K|u-u_i|)-CD ,
+\]
+using the spherical speed bound. Integrating the left side of (4) on the two windows gives at least $4 f(m)/K-C'D/K$. Outside, the integral of the right side of (4) is at least $d_q/4$ for small $m$ and large $K$, since $\int|p_X|\to1$ and the windows have length $O(1/K)$. The full integral on the left equals $m$. Interchanging the roles of $p$ and $-q$ with the same matched points gives the second inequality
+\[
+ m\ge\frac{4 f(m)}K-\frac{C'D}K+\frac{d_q}4,\qquad
+ m\ge\frac{4 f(m)}K-\frac{C'D}K+\frac{d_p}4 .
+\]
+Adding and absorbing at large $K$ gives $K\ge K_m$. This applies uniformly to every possible improvement on the small candidate $b$ of page 2. By strict decrease of $K_m$ it proves the free theorem. \hfill$\square$
+\page{5 \quad A two-switch limit forces a spatial crossing}
+Suppose there were embedded examples with $K\to\infty$ and $Km\le8-\epsilon$ for a fixed $\epsilon>0$. Work in the frames (2). Fix $0<\rho<1$ with $8\rho>8-\epsilon$.
+
+Neither $p_X$ nor $q_Y$ can visit the levels $\ge\rho$ and $\le-\rho$ four times in alternating cyclic order for large $K$. For example take four such points for $p_X$. On each intervening interval choose a zero of $p_X$. At this zero $p$ is within $O(m)$ of $Z$ and its spherical distance from each interval endpoint is at least $\arcsin\rho$. The windows of half-width $(\arcsin\rho)/K$ at the four zeros therefore have disjoint interiors. Take $e=-q(v_0)$ at a zero of $q_Y$, also within $O(m)$ of $Z$. Since $p\cdot e+m\ge0$, integrating on the windows as on page 4 gives
+\[
+ Km\ge 8\sin(\arcsin\rho)-O(m),
+\]
+a contradiction. The other case is symmetric.
+
+By separate translations of the two phases we may now assume
+\[
+ p_X\longrightarrow s_0,\qquad q_Y\longrightarrow s_0
+ \quad\text{in }L^1,\qquad
+ s_0(u)=\operatorname{sgn}\sin(2\pi u).
+\]
+Indeed the two closed sign sets for each component are nonempty and lie in complementary arcs. If the negative set met two different gaps of the positive set, there would be four alternating points. The region in neither set has vanishing measure, and each sign occupies limiting measure $1/2$. The component itself approaches the corresponding sign in $L^1$ by page 3. Align the two changes from negative to positive at zero. Also $p_Y,q_X\to0$ uniformly.
+
+\subt{A box of chord pairs}
+Put $h_0=1/1000$ and consider
+\[
+ |u|,|v|\le h_0/4,\qquad h_0\le h\le1-h_0.
+\]
+On the $u$ faces the $X$ component of $P_h(u)-Q_h(v)$ has the sign of $u$, and on the $v$ faces the $Y$ component has the sign of $-v$. In fact the limiting components are $2u,-2v$ throughout the box by integrating $s_0$. Convergence of the chord integrals is uniform by $L^1$ convergence.
+\page{6 \quad The two length faces}
+The $Z$ component of $P_h(u)-Q_h(v)$ is positive throughout the $h=h_0$ face. Indeed $p_X$ and $q_Y$ each have a zero within $h_0/8$ of zero for large $K$ by convergence to the step and continuity. A window of half-width $1/K$ around each zero is contained in the corresponding chord for every center in the box. There $p_Z$ and $-q_Z$, respectively, are at least $\cos 1-O(m)>1/2$ by the speed bound. Elsewhere use (2), obtaining
+\[
+ (P_{h_0}(u)-Q_{h_0}(v))_Z
+ \ge 2/K-80mh_0>0 .
+\]
+The same proof applies to the centers shifted by $1/2$, using zeros near the second switch. Taking complements gives strict negativity on the $h=1-h_0$ face. Poincaré--Miranda forces an equal pair of chords, contradicting the assumed embedding. This proves the lower bound on the limit inferior. \hfill$\square$
+
+\subt{An embedded construction}
+We now give an explicit family with $m=O(K^{-1/2})$. The two waves use different numbers of oscillations and different turning speeds. For $0<\eta\le 1/100$, put
+\[
+ b=\eta^2/2,\qquad p(t)=p_b(2t)
+\]
+with $p_b$ from page 2. This gives a zero-mean half-periodic wave, $p_Y=0$, $p_Z\ge-b$ and $|p'|\le2K_b\le17/\eta^2$ by direct substitution.
+
+For $q$, define $R(t)=\sqrt{1-\eta^2\cos^2(2\pi t)}$ and
+\[
+ q(t)=\big(\eta\cos(2\pi t),\,R(t)\sin\theta(t),\,-R(t)\cos\theta(t)\big).
+\]
+Use $\alpha=\alpha_\eta$. On $[0,1/4]$ set $\theta(t)=\alpha\min(t/w,1)$, extend by odd reflection around zero and then by $\theta(t+1/2)=-\theta(t)$. This extension is continuous at $1/4$. The means of $q_X,q_Y$ vanish by symmetry. We use the one free width $w$ to set the mean of $q_Z$ to zero.
+\page{7 \quad Verifying the construction for every phase}
+The mean condition is
+\[
+ \int_0^w R(t)\cos(\alpha t/w)\dd t=\eta\int_w^{1/4}R(t)\dd t.
+ \tag{5}
+\]
+The left side divided by $w$ differs from $\sin\alpha/\alpha$ by at most $\eta^2$, since $1-\eta^2\le R\le1$. It lies between $0.60$ and $0.65$ after division. The two sides thus cross for $w\in[\eta/4,\eta/2]$. In fact the difference is strictly increasing since increasing $w$ reduces $\theta$ on the quarter period. The angular speed of $q$ is at most
+$2\pi\eta/\sqrt{1-\eta^2}+\alpha/w\le 7/\eta$.
+
+When $q_Z\ge0$ the norm of its $(X,Z)$ projection is at most $\sqrt2\,\eta$. When $q_Z<0$, $p\cdot q\le\eta+b$. Thus $m\le\sqrt2\,\eta$.
+
+\subt{No matching chords}
+It suffices to take $0<h\le1/2$. For equality in (1), $Q_h(v)$ must have zero $Y$ component. This occurs only at $v=0$ or $1/2$ modulo the period. Indeed $q_Y$ is positive on $(0,1/2)$, negative on the opposite half and odd across both boundaries. An interval of length at most $1/2$ meeting both halves cancels equal lengths on the two sides of the boundary, leaving strict sign unless centered there.
+
+At either possible center, when $h\le2w$,
+\[
+ (Q_h(v))_Z\le -0.60 h.
+\]
+The average of the unweighted cosine is $\sin t/t$ for $t=\alpha h/(2w)\le\alpha$, and weighting costs at most $\eta^2$. For $2w\le h\le1/2$, equation (5) gives instead
+\[
+ (Q_h(v))_Z=-2\eta\int_{h/2}^{1/4}R(t)\dd t
+ \le-0.99\eta(1/2-h).
+\]
+Since $(P_h(u))_Z\ge-bh$, both regimes exclude equality when $1/2-h\ge0.29\eta$. For the remaining lengths, $P_{1/2}=0$ identically by the shorter period, so
+\[
+ |(P_h)_X|\le1/2-h<0.29\eta,\qquad
+ |(Q_h)_X|=\eta\sin(\pi h)/\pi>0.30\eta .
+\]
+\page{8 \quad Why a faster construction needs a new idea}
+\textbf{A restricted sharp order.} Suppose $p=p_b(2t)$ as on page 6 with any $0<b<1$. Let $q$ be arbitrary subject to the original constraints and $q_Z$ having period $1/2$. If the loop is embedded and $m\le1/100$, then
+\[
+ K m^2\ge1/6 .
+\]
+The upper construction obeys this symmetry. Thus the order $K^{-1/2}$ is sharp within this subclass.
+
+Indeed, $p$ attains $X,-X,Z$, so $|q_X|\le m$ and $q_Z\le m$. At a zero of $q_Y$ we have $q_Z\le-\sqrt{1-m^2}$. Testing against whichever endpoint of $p_b$ makes the horizontal product nonnegative gives $b\le m/\sqrt{1-m^2}\le 2m$.
+
+Assume $b>48m^2$. Set $d=8m$. Use lengths $d\le h\le1/2-d$ and $a=\min(h,1/2-h)$. For the $p$ chord use center $u=\tau a$ with $|\tau|\le1/3$. For $q$ use \emph{left endpoint} $v$ between a global minimum and a following global maximum of a periodic primitive of $q_Y$. Thus $(Q_h(v+h/2))_Y$ is nonnegative on the first $v$ face and nonpositive on the second. A constant primitive is impossible by the zero mean and the component bounds.
+
+At length $a$ each $p$ chord contains the entire ramp around zero and no other ramp. The distance of either endpoint from zero is at least $a/6$, and at most $5/24$ from zero. The ramp half-width $\alpha_b/(2K_b)<0.21b$ is smaller than both $d/6$ and $1/24$. The $X$ component is $2u\sqrt{1-b^2}$ by oddness on the ramp. This holds also for length $h$ by half-periodicity and the sign change of $p_X$ at a shift of $1/4$. Thus on the $\tau$ faces its magnitude exceeds $m/2$, larger than any $|Q_{h,X}|$.
+
+The single ramp of $p_Z+b$ has integral $b/4$ by quarter-periodicity. At $h=d$ the $Z$ component of $P_h$ is $b(1/4-d)$, and at $h=1/2-d$ it is $-b(1/4-d)$. In comparison the $Z$ component of $Q_h$ is at most $md$ on the first face and at least $-md$ on the second, by the assumed shorter period and zero mean. Since $b(1/4-d)>md$, Poincaré--Miranda, allowing weak signs on the $v$ faces, now forces an intersection. Hence $b\le48m^2$ and $K\ge2K_b\ge8/b$ proves the claim.
+\page{9 \quad A numerical instance and related work}
+\includegraphics[width=\linewidth]{chords.png}
+
+{\small Left, projections of two times at $\eta=0.01$. Curves that cross in projection can be separated in $Z$. Right, the last part of page 7's chord argument. For the candidate centers, at least one component gives a strictly positive separation. The different rescalings make both bounds visible.}
+
+At $\eta=1/100$ the root in (5) satisfies
+\[
+ 0.00389077926082<w<0.00389077926084 .
+\]
+The ball-arithmetic checker expands $\sqrt{1-y}$ through degree three in $y=\eta^2\cos^2(2\pi t)$. Every omitted coefficient is bounded by one in magnitude by the binomial recurrence. The error in (5) is at most $(1+\eta)\eta^8/[4(1-\eta^2)]$. Integrating the cosine powers by the binomial formula certifies opposite signs at the displayed endpoints. The two angular speed bounds are below 160013 and 407. Separate direct quadrature checks the means and chord gaps.
+
+\subt{Primary sources}
+A.~Albrecht and T.~York, \href{https://lss.fnal.gov/archive/1988/pub/Pub-88-041-A.pdf}{A topological picture of cosmic string self-intersection}, Sections 3--4, use equal-length chords and linking numbers to study spatial crossings.
+
+C.~J.~Copi and T.~Vachaspati, \href{https://arxiv.org/abs/1010.4030v2}{arXiv:1010.4030v2}, Eqs.~(9)--(13), discuss perturbed degenerate loops with orthogonal piecewise tangent data. Their kinked examples allow exact uniform speed and motivate asking how quickly one can approach it with a finite turning bound.
+
+J.~J.~Blanco-Pillado, K.~D.~Olum and B.~Shlaer, \href{https://arxiv.org/abs/1508.02693v1}{arXiv:1508.02693v1}, study tangent clumps and smoothing. J.~M.~Wachter et al., \href{https://arxiv.org/abs/2411.10366v2}{arXiv:2411.10366v2}, and L.~Gerblich, R.~A.~Battye and E.~P.~S.~Shellard, \href{https://arxiv.org/abs/2608.31163v1}{arXiv:2608.31163v1}, study gravitational backreaction. Our question is purely kinematic in a fixed flat background. It does not assume an evolution law for the cutoff or estimate the prevalence of such loops. We did not find the proposed asymptotic extremum in these sources.
+\end{document}

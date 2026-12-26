@@ -1,0 +1,19 @@
+p angular speed [160012.56657061 +/- 4.36e-9]
+q angular speed bound [406.35586461692 +/- 4.44e-12]
+dot product bound [0.014142135623731 +/- 4.96e-17]
+6 altered intervals and bounds rejected
+independent width 0.003890779260831
+mean norm for p 1.39e-16
+mean norm for q 3.38e-17
+h         active component    separation from p support
+0.000001000     Z              9.9989999187e-07
+0.002000000     Z              1.9452304285e-03
+0.007781559     Z              4.9216742246e-03
+0.100000000     Z              3.9949233861e-03
+0.250000000     Z              2.4874772886e-03
+0.490000000     Z              7.5499998355e-05
+0.497000000     X              1.8295749121e-04
+0.497100000     X              2.8296675878e-04
+0.498000000     X              1.1830360302e-03
+0.500000000     X              3.1830988618e-03
+75 phase checks passed
